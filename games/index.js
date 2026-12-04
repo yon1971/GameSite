@@ -12,5 +12,6 @@ const list = [
   require('./point-party'),
   require('./tall-tales'),
   require('./dumpling-dare'),
+  require('./topsy-parade'),
 ];
 module.exports = Object.fromEntries(list.map((g) => [g.id, g]));
