@@ -26,6 +26,8 @@ const io = new Server(server, { pingInterval: 10000, pingTimeout: 20000 });
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (req, res) => res.send('ok'));
 app.get('/api/version', (req, res) => res.json(VERSION));
+// Short link for watching a room's board from anywhere (read-only).
+app.get('/w/:code', (req, res) => res.redirect('/board.html?watch=' + encodeURIComponent(String(req.params.code).toUpperCase().slice(0, 4))));
 app.get('/api/games', (req, res) => res.json(Object.values(GAMES).map(gameInfo)));
 
 function gameInfo(g) {
@@ -69,9 +71,11 @@ function broadcast(room) {
   const game = GAMES[room.gameId];
   const info = roomInfo(room);
   const playing = room.state && (room.phase === 'playing' || room.phase === 'over');
-  for (const sid of room.boards) {
-    io.to(sid).emit('board:state', { room: info, view: playing ? game.boardView(room.state) : null });
-  }
+  // The board view is what the big screen shows, so it holds no secrets: remote watchers
+  // and players' phones (for players in another place) get it too.
+  const board = playing ? game.boardView(room.state) : null;
+  for (const sid of room.boards) io.to(sid).emit('board:state', { room: info, view: board });
+  for (const sid of room.watchers) io.to(sid).emit('board:state', { room: info, view: board, watching: true });
   room.players.forEach((p, i) => {
     if (!p.socketId) return;
     io.to(p.socketId).emit('player:state', {
@@ -79,6 +83,7 @@ function broadcast(room) {
       seat: i,
       name: p.name,
       view: playing ? game.playerView(room.state, i) : null,
+      board,
     });
   });
 }
@@ -97,7 +102,7 @@ io.on('connection', (socket) => {
     const origin = (data && data.origin) || '';
     const joinUrl = `${origin}/play.html?room=${code}`;
     const qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 320 });
-    const room = { code, lang: data && data.lang === 'he' ? 'he' : 'en', joinUrl, qr, boards: new Set([socket.id]), players: [], gameId: null, phase: 'lobby', state: null, touched: Date.now() };
+    const room = { code, lang: data && data.lang === 'he' ? 'he' : 'en', joinUrl, qr, boards: new Set([socket.id]), watchers: new Set(), players: [], gameId: null, phase: 'lobby', state: null, touched: Date.now() };
     rooms.set(code, room);
     socket.join(code);
     joined = { code, role: 'board' };
@@ -110,6 +115,16 @@ io.on('connection', (socket) => {
     if (!room) return cb && cb({ ok: false, error: 'Room not found' });
     room.boards.add(socket.id);
     joined = { code: room.code, role: 'board' };
+    cb && cb({ ok: true, code: room.code, qr: room.qr, joinUrl: room.joinUrl });
+    broadcast(room);
+  });
+
+  // Read-only board for someone in another place: sees the table, can't start, kick or pick games.
+  socket.on('room:watch', (data, cb) => {
+    const room = rooms.get(String((data && data.code) || '').toUpperCase().trim());
+    if (!room) return cb && cb({ ok: false, error: 'No room with that code' });
+    room.watchers.add(socket.id);
+    joined = { code: room.code, role: 'watcher' };
     cb && cb({ ok: true, code: room.code, qr: room.qr, joinUrl: room.joinUrl });
     broadcast(room);
   });
@@ -251,7 +266,9 @@ io.on('connection', (socket) => {
     if (!joined) return;
     const room = rooms.get(joined.code);
     if (!room) return;
+    room.watchers.delete(socket.id);
     if (joined.role === 'board') room.boards.delete(socket.id);
+    else if (joined.role === 'watcher') {}
     else {
       const p = room.players.find((pl) => pl.token === joined.token);
       if (p && p.socketId === socket.id) {

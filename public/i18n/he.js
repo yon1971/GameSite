@@ -1004,5 +1004,17 @@ var I18N_HE = {
   "Game length": "אורך המשחק",
   "121 points (full game)": "121 נקודות (משחק מלא)",
   "61 points (short game)": "61 נקודות (משחק קצר)",
+  "Playing from another place? Open {link} on a laptop or TV to see this board.": "משחקים ממקום אחר? פותחים את {link} במחשב או בטלוויזיה כדי לראות את הלוח.",
+  "Watching the board": "צפייה בלוח",
+  "This screen only shows the board. Play from your phone with the room code.": "המסך הזה רק מציג את הלוח. משחקים מהטלפון עם קוד החדר.",
+  "The host picked {game}. Waiting for the game to start…": "נבחר המשחק {game}. מחכים שיתחיל…",
+  "Waiting for the host to pick a game…": "מחכים לבחירת משחק…",
+  "Back to the start page": "חזרה לדף הפתיחה",
+  "Not near the big screen? Once the game starts, tap 📺 Board to see it here, or open {link} on a laptop.": "לא ליד המסך הגדול? כשהמשחק מתחיל, לוחצים על 📺 לוח כדי לראות אותו כאן, או פותחים את {link} במחשב.",
+  "My hand": "היד שלי",
+  "Board": "לוח",
+  "It's your turn! Back to your hand": "התור שלך! חזרה ליד",
+  "Want it bigger? Open {link} on a laptop or TV.": "רוצים בגדול? פותחים את {link} במחשב או בטלוויזיה.",
+  "📺 Just watch the board": "📺 רק לצפות בלוח",
 };
 if (typeof module !== 'undefined') module.exports = I18N_HE;
