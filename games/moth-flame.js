@@ -10,13 +10,14 @@ module.exports = {
   min: 2,
   max: 2,
   blurb: 'One player is a spreading flame, the other places moths to smother it.',
+  goal: 'Flame: reach the edge of the board. Moths: surround the flame so it has nowhere left to spread.',
   rules: [
-    `The board is a ${N}×${N} grid. The flame starts in the centre square.`,
-    'In the first game the first player to join is the Flame and the second is the Moths. Roles swap every time you play again.',
-    `The Moths player goes first and places ${MOTHS_PER_TURN} moths on any empty squares each turn.`,
-    'The Flame player then spreads: pick one empty square that touches any burning square (up, down, left or right) and set it alight.',
-    'The Flame wins as soon as it reaches any edge square of the board.',
-    'The Moths win when the flame has no empty square left to spread into.',
+    'The board is a 9×9 grid. The flame starts burning in the centre square.',
+    'One player is the Flame and the other is the Moths. In the first game the first player to join is the Flame. Roles swap every time you press Play again.',
+    'The Moths go first: place 2 moths on any empty squares. Moths never move and never burn.',
+    'Then the Flame spreads to one empty square right next to any burning square: up, down, left or right. Diagonals don\'t count.',
+    'The Flame wins as soon as it lights any square on the edge of the board.',
+    'The Moths win when no burning square has an empty neighbour left to spread into.',
   ],
 
   setup(names, opts = {}) {

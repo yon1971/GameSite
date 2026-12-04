@@ -81,6 +81,8 @@ add('You were removed from the room.', 'play.js');
 for (const g of Object.values(GAMES)) {
   add(g.name, g.id); add(g.blurb, g.id);
   g.rules.forEach((r) => add(r, g.id));
+  add(g.goal, g.id); add(g.original, g.id);
+  (g.changes || []).forEach((r) => add(r, g.id));
   (g.options || []).forEach((o) => { add(o.label, g.id); (o.choices || []).forEach((c) => add(c, g.id)); });
 }
 ['amber', 'jade', 'azure', 'rose'].forEach((c) => add(c, 'lantern-keepers'));

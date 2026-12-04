@@ -15,16 +15,24 @@ module.exports = {
   options: [
     { key: 'wins', label: 'Successful dares to win', type: 'number', min: 1, max: 3, default: 2 },
   ],
+  original: 'Skull',
+  video: 'https://www.youtube.com/watch?v=HlDZSm1Jlrs',
+  goal: 'Win dares: eat as many dumplings as you promised without biting a fire pepper.',
   rules: [
-    'Everyone starts with 4 dumplings on their phone: 3 tasty ones 🥟 and 1 stuffed with a fire pepper 🌶️. Nobody else can see which is which.',
-    'Each round starts with everyone secretly putting one dumpling face down on their plate.',
-    'Then, taking turns, you either put one more dumpling on top of your plate, or start the dare by saying how many dumplings you can eat without biting a pepper.',
-    'Once the dare starts, each player in turn raises the number or passes. Passing means you are out of the dare until next round. The dare can never be more than the number of dumplings on the table. When everyone else has passed, the highest bidder has to eat.',
-    'The eater always eats their own plate first, from the top down. Then they pick other players\' plates one dumpling at a time, always from the top.',
-    'Eat the number you dared without biting a pepper and you score a successful dare. The first player to reach the target (2 by default) wins.',
-    'Bite a pepper and you lose one of your dumplings at random, for good. Only you find out whether it was a tasty one or your pepper. Run out of dumplings and you are out of the game.',
-    'After a success the eater starts the next round. After a pepper, the pepper\'s owner starts. If only one player is left in the game, they win.',
+    'Everyone has 4 dumplings on their phone: 3 tasty ones 🥟 and 1 stuffed with a fire pepper 🌶️. Only you can see which is which.',
+    'Start of each round: everyone secretly puts one dumpling face down on their plate.',
+    'Then take turns. On your turn either add one more dumpling face down on top of your plate, or start the dare: say how many dumplings you can eat in a row without biting a pepper.',
+    'Once a dare starts, nobody can add dumplings. Each player in turn either raises the number or passes. Passing means you are out of the dare for this round. The dare can\'t be more than the dumplings on the table, and daring all of them ends the bidding at once.',
+    'When everyone else has passed, the highest bidder becomes the eater.',
+    'Eating: the eater must eat their own plate first, from the top down (this happens automatically). Then they choose other players\' plates, one dumpling at a time, always from the top.',
+    'Success: eat the full number without a pepper and you win one dare. The first player to win the target number of dares (2 by default) wins the game.',
+    'Pepper! If you bite a pepper the dare fails and you lose one of your dumplings at random, for good. Only you find out whether you lost a tasty one or your pepper. Lose all your dumplings and you are out of the game.',
+    'Who starts the next round: after a success, the eater. After a pepper, the player whose pepper it was. If only one player is left in the game, they win.',
     'There is no timer. Press "Next round" on any phone to carry on.',
+  ],
+  changes: [
+    'The tasty dumplings are Skull\'s flowers and the fire pepper is the skull.',
+    'You can choose how many successful dares win the game (1 to 3). Skull uses 2.',
   ],
 
   setup(names, opts = {}) {

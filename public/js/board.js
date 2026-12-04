@@ -56,10 +56,10 @@ function render({ room: rm, view }) {
   const c = $('controls');
   if (!inGame) {
     c.innerHTML = game
-      ? `<h3>${game.icon} ${U.esc(T(game.name))}</h3><p class="muted">${U.range(game)} · ${T('{n} joined', { n: rm.players.length })}</p><div class="col"><button id="startBtn" ${rm.players.length < game.min || rm.players.length > game.max ? 'disabled' : ''}>${T('Start game')}</button><button class="secondary" id="rulesBtn">${T('Rules')}</button></div>`
+      ? `<h3>${game.icon} ${U.gameName(game)}</h3><p class="muted">${U.range(game)} · ${T('{n} joined', { n: rm.players.length })}</p><div class="col"><button id="startBtn" ${rm.players.length < game.min || rm.players.length > game.max ? 'disabled' : ''}>${T('Start game')}</button><button class="secondary" id="rulesBtn">${T('Rules')}</button></div>`
       : `<p class="muted">${T('Pick a game to play. The first player to join (👑) can also choose from their phone.')}</p>`;
   } else {
-    c.innerHTML = `<h3>${game.icon} ${U.esc(T(game.name))}</h3><div class="col">${view.over ? `<button id="startBtn">${T('Play again')}</button><button class="secondary" id="lobbyBtn">${T('Choose another game')}</button>` : `<button class="secondary" id="rulesBtn">${T('Rules')}</button><button class="ghost" id="lobbyBtn">${T('End game')}</button>`}</div>`;
+    c.innerHTML = `<h3>${game.icon} ${U.gameName(game)}</h3><div class="col">${view.over ? `<button id="startBtn">${T('Play again')}</button><button class="secondary" id="lobbyBtn">${T('Choose another game')}</button>` : `<button class="secondary" id="rulesBtn">${T('Rules')}</button><button class="ghost" id="lobbyBtn">${T('End game')}</button>`}</div>`;
   }
   c.insertAdjacentHTML('beforeend', `<div class="lang-row"><span class="muted">${T('Language')}</span>${U.langBtn()}</div>`);
   const sb = $('startBtn'); if (sb) sb.onclick = () => emit('room:start');
@@ -72,7 +72,7 @@ function render({ room: rm, view }) {
   // stage
   const stage = $('stage');
   if (!inGame) {
-    stage.innerHTML = `<div><h1 class="logo">${T('Game <span>Night</span>')}</h1><p class="muted">${T('Room {code}. Choose a game:', { code: `<b dir="ltr">${rm.code}</b>` })}</p></div><div class="game-grid" id="picker">${GAME_LIST.map((g) => `<div class="game-tile ${g.id === rm.gameId ? 'selected' : ''}" data-id="${g.id}"><div class="ic">${g.icon}</div><h3>${U.esc(T(g.name))}</h3><p>${U.range(g)}</p><p style="margin-top:6px">${U.esc(T(g.blurb))}</p></div>`).join('')}</div>${game && game.options.length ? `<div class="panel"><h2>${T('Settings')}</h2><div style="max-width:420px">${U.optionsHTML(game, rm.options)}</div></div>` : ''}${game ? `<div class="panel"><h2>${T('How to play {game}', { game: U.esc(T(game.name)) })}</h2><ol>${game.rules.map((r) => `<li>${U.esc(T(r))}</li>`).join('')}</ol></div>` : ''}`;
+    stage.innerHTML = `<div><h1 class="logo">${T('Game <span>Night</span>')}</h1><p class="muted">${T('Room {code}. Choose a game:', { code: `<b dir="ltr">${rm.code}</b>` })}</p></div><div class="game-grid" id="picker">${GAME_LIST.map((g) => `<div class="game-tile ${g.id === rm.gameId ? 'selected' : ''}" data-id="${g.id}"><div class="ic">${g.icon}</div><h3>${U.gameName(g)}</h3><p>${U.range(g)}</p><p style="margin-top:6px">${U.esc(T(g.blurb))}</p></div>`).join('')}</div>${game && game.options.length ? `<div class="panel"><h2>${T('Settings')}</h2><div style="max-width:420px">${U.optionsHTML(game, rm.options)}</div></div>` : ''}${game ? `<div class="panel"><h2>${T('How to play {game}', { game: U.esc(T(game.name)) })}</h2>${U.rulesHTML(game, false)}</div>` : ''}`;
     U.on(stage, '.game-tile', (t) => emit('room:select', { gameId: t.dataset.id }));
     U.bindOptions(stage, emit);
   } else {

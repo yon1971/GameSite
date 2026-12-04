@@ -23,14 +23,21 @@ module.exports = {
   min: 2,
   max: 2,
   blurb: 'Lay bending river tiles on a hex map and race them to the sea.',
+  original: 'Tsuro',
+  video: 'https://www.youtube.com/watch?v=4MK0SSuXiz4',
+  goal: 'Score the most points by guiding long rivers off the edge of the map and into the sea.',
   rules: [
-    'Each player has a river that starts at a spring near the middle of a hex map, and a hand of 3 river tiles.',
-    'Tiles are Straight, Gentle bend (left or right) or Sharp bend (left or right). There are 34 tiles in the bag.',
-    'On your turn play one tile: it goes in the hex your river is flowing into, and sets which way the river flows next. Then draw a new tile.',
-    'If your river flows off the edge of the map it reaches the sea: you score 1 point per tile in that river. A longer, winding river scores more but is easier to block.',
-    'If your river flows into an occupied hex (either river or a spring) it dries up and scores nothing.',
-    'After reaching the sea or drying up, you start a new spring in a free hex as close to the middle as possible.',
-    'When all tiles are played, the highest score wins. Unfinished rivers score nothing.',
+    'Each player has a river that starts at a spring near the middle of a hex map. The open end of your river always points at the next hex it will flow into.',
+    'You hold 3 river tiles. Tiles are Straight, Gentle bend (left or right) or Sharp bend (left or right). There are 34 tiles in the bag.',
+    'On your turn play one tile. It always goes into the hex your river points at, and its shape decides which way your river flows next. Then you draw a new tile.',
+    'Reach the sea: if your river now points off the edge of the map, it flows into the sea and you score 1 point for every tile in it. A long, winding river scores more, but has more chances to get blocked.',
+    'Dry up: if your river points at a hex that is already filled (by any river or spring), it dries up and scores nothing. This also happens when the other river fills the hex in front of yours, so you can block each other!',
+    'After reaching the sea or drying up, you get a new spring in the free hex closest to the middle and keep playing.',
+    'When all tiles are played, the highest score wins. Rivers still flowing at the end score nothing.',
+  ],
+  changes: [
+    'In Tsuro you move a stone along paths and leaving the board knocks you out. Here reaching the edge is the goal and scores points.',
+    'Each player only builds their own river, on a hex map, and a blocked river restarts instead of knocking you out.',
   ],
 
   setup(names) {

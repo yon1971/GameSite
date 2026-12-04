@@ -19,13 +19,15 @@ module.exports = {
   min: 2,
   max: 4,
   blurb: 'Score sea-creature sets before the rising tide washes your cards away.',
+  goal: 'Score the most points by playing sets of sea creatures before the rising tide washes your low cards away.',
   rules: [
-    'The deck has 40 cards: four sea creatures (crab, octopus, fish, shrimp), numbered 1 to 10.',
-    'Everyone starts with 7 cards (6 with 3-4 players). The tide starts at 1.',
-    'At the start of your turn you draw 2 cards.',
-    'Then play as many sets as you like: 2 or more cards with the same number (a school), or 3 or more of the same creature in a row like 4-5-6 (a current). A set scores the sum of its numbers; a current scores +3 bonus.',
-    'When you end your turn, every card in your hand numbered below the tide washes out and costs you 1 point each.',
-    `After everyone has had a turn the tide rises by 1. After the round at tide ${MAX_TIDE}, the game ends and the highest score wins.`,
+    'The deck has 40 cards: four sea creatures (crab, octopus, fish, shrimp), each numbered 1 to 10. Everyone starts with 7 cards (6 cards with 3-4 players).',
+    'At the start of your turn you automatically draw 2 cards.',
+    'Then play as many sets from your hand as you like. A school is 2 or more cards with the same number (like 7-7). A current is 3 or more cards of the same creature in a row (like crab 4-5-6).',
+    'Each set scores the total of its numbers, and a current scores 3 bonus points on top. Sets you play are scored at once and stay out of your hand.',
+    'The tide starts at 1. When you press End turn, every card left in your hand with a number lower than the tide washes away, and you lose 1 point for each.',
+    'After everyone has had a turn, the tide rises by 1. Low cards get riskier as the game goes on, so play them early or lose them.',
+    'The game ends after the round at tide 10. Highest score wins.',
   ],
 
   setup(names) {

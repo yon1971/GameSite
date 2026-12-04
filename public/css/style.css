@@ -206,6 +206,14 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px 
 .modal-bg { position: fixed; inset: 0; background: rgba(12, 6, 16, .62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 40; padding: 16px; animation: fade .2s ease-out; }
 .modal { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 24px; padding: 22px; max-width: 520px; width: 100%; max-height: 85vh; overflow: auto; box-shadow: var(--shadow-lg); animation: pop .3s var(--ease); }
 .modal li { margin-bottom: .5em; }
+.orig { font-size: .62em; font-weight: 600; color: var(--muted); white-space: nowrap; letter-spacing: 0; }
+.rules h3 { margin: 1em 0 .4em; font-size: 1.05rem; }
+.rules .goal { background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 12px; padding: 10px 12px; margin: .6em 0; line-height: 1.5; }
+.rules ul.changes { padding-inline-start: 1.3em; line-height: 1.5; }
+.rules ul.changes li { margin-bottom: .4em; }
+.rules .video { margin-top: 1em; line-height: 1.5; }
+.rules .video a { font-weight: 700; color: var(--accent); }
+.rules .video .muted { font-size: .88em; }
 @keyframes fade { from { opacity: 0; } }
 
 /* ----- playing cards ----- */
