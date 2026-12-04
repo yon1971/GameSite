@@ -29,7 +29,7 @@ app.get('/api/version', (req, res) => res.json(VERSION));
 app.get('/api/games', (req, res) => res.json(Object.values(GAMES).map(gameInfo)));
 
 function gameInfo(g) {
-  return { id: g.id, name: g.name, min: g.min, max: g.max, blurb: g.blurb, rules: g.rules, icon: g.icon, options: g.options || [] };
+  return { id: g.id, name: g.name, min: g.min, max: g.max, blurb: g.blurb, rules: g.rules, icon: g.icon, options: g.options || [], original: g.original || null, classic: !!g.classic, video: g.video || null, goal: g.goal || '', changes: g.changes || [] };
 }
 
 const rooms = new Map();

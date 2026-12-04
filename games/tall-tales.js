@@ -37,13 +37,20 @@ module.exports = {
     { key: 'rounds', label: 'Questions to play', type: 'number', min: 1, max: 15, default: 6 },
     { key: 'category', label: 'Category', type: 'choice', choices: CATEGORY_CHOICES, min: 0, max: CATEGORY_CHOICES.length - 1, default: 0 },
   ],
+  original: 'Fibbage',
+  video: 'https://www.youtube.com/watch?v=ZV_6o5Snyu4',
+  goal: 'Spot the true answer, and fool the other players with your fake ones.',
   rules: [
     'The big screen shows a weird but true fact with a blank in it, like "Scotland\'s national animal is the ____."',
-    'Everyone types a fake answer on their phone that sounds believable enough to fool the others. If you happen to type the real answer, you\'ll be asked to write something else.',
-    'When everyone has written an answer, all the fakes and the real answer are shuffled together and shown on the big screen and every phone. There is no timer: you can change your fake until the last person sends theirs.',
+    'Write a fake: everyone types a believable fake answer on their phone to fool the others. If you type the real answer by accident, you will be asked to write something else. You can change your fake until the last person sends theirs.',
+    'Then all the fakes and the real answer are shuffled together and shown on the big screen and every phone.',
     'Vote on your phone for the answer you think is true. You can\'t vote for your own fake. You can change your vote until the last person votes.',
-    `Scoring: finding the real answer scores ${TRUTH_POINTS}. Every player you fool with your fake scores you ${FOOL_POINTS}. If two players write the same fake, it shows once and they share the credit.`,
+    'Scoring: finding the real answer scores 2. Every player who votes for your fake scores you 1. If two players write the same fake, it shows once and both of them get the points.',
     'Then the big screen reveals the truth and who wrote each fake. Press "Next question" on any phone to carry on. Most points after the last question wins.',
+  ],
+  changes: [
+    'Fibbage uses a timer and gives more points in later rounds. Here there is no timer and the points stay the same all game.',
+    'The questions are our own, in English and Hebrew.',
   ],
 
   setup(names, opts = {}) {

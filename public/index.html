@@ -49,7 +49,7 @@
     document.getElementById('langCorner').innerHTML = U.langBtn('secondary small');
     if (!window.GAME_LIST) return;
     const el = document.getElementById('games');
-    el.innerHTML = GAME_LIST.map((g) => `<div class="game-tile" data-id="${g.id}"><div class="ic">${g.icon}</div><h3>${U.esc(T(g.name))}</h3><p>${U.range(g)}</p><p style="margin-top:6px">${U.esc(T(g.blurb))}</p></div>`).join('');
+    el.innerHTML = GAME_LIST.map((g) => `<div class="game-tile" data-id="${g.id}"><div class="ic">${g.icon}</div><h3>${U.gameName(g)}</h3><p>${U.range(g)}</p><p style="margin-top:6px">${U.esc(T(g.blurb))}</p></div>`).join('');
     U.on(el, '.game-tile', (t) => U.rules(GAME_BY_ID[t.dataset.id]));
   }
   renderGames();

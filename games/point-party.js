@@ -13,13 +13,19 @@ module.exports = {
     { key: 'self', label: 'You can vote for yourself', type: 'bool', default: true },
     { key: 'showVotes', label: 'Show who voted for whom', type: 'bool', default: false },
   ],
+  original: 'Most Likely To',
+  goal: 'Score points by voting for the player most of the room picks.',
   rules: [
     'The big screen shows a question like "Who is most likely to adopt ten cats?"',
-    'Everyone votes on their phone for the player who fits best. There is no timer: you can change your vote until the last person votes.',
-    'When everyone has voted, the big screen reveals the results. The player with the most votes wins the title for that question.',
-    'Scoring: if you voted for the player who got the most votes, you score 1 point for reading the room. If there is a tie for most votes, voting for any of the tied players counts. If nobody gets more than one vote, the room is split: no title and no points.',
-    'Votes are secret unless the "Show who voted for whom" setting is on.',
+    'Everyone secretly votes on their phone for the player who fits best. You can vote for yourself unless that setting is off. There is no timer: you can change your vote until the last person votes.',
+    'When everyone has voted, the big screen shows how many votes each player got. The player with the most votes wins the title for that question (a tie shares the title).',
+    'Scoring: you score 1 point if you voted for the title winner, or for one of them if there is a tie. You score for reading the room, not for getting votes.',
+    'Split room: if nobody gets more than one vote, there is no title and nobody scores.',
+    'Votes stay secret unless the "Show who voted for whom" setting is on.',
     'Press "Next question" on any phone to carry on. Most points after the last question wins, and the big screen shows who collected the most titles.',
+  ],
+  changes: [
+    'In the classic game everyone points at a friend on the count of three. Here you vote secretly on your phone, and you score points for guessing the room\'s choice.',
   ],
 
   setup(names, opts = {}) {

@@ -15,16 +15,25 @@ module.exports = {
   options: [
     { key: 'rounds', label: 'Rounds', type: 'choice', min: 0, max: 3, default: 0, choices: ROUND_CHOICES },
   ],
+  original: 'Scout',
+  video: 'https://www.youtube.com/watch?v=Ymb0YsMzP2M',
+  goal: 'Score the most points by leading the parade with strong groups of cards, and recruiting cards to improve your hand.',
   rules: [
-    'Every card has a number at each end. Only the number at the top counts. You can never change the order of the cards in your hand.',
-    'Before each round you look at your hand and choose once: keep it, or flip the whole hand upside down. Flipping reverses the order and shows the other number on every card.',
-    'On your turn, either lead or recruit. To lead, play cards that sit next to each other in your hand: all the same number (a band), or counting up or down by one (a march, like 4-5-6 or 6-5-4). One card on its own also counts.',
-    'Your group must beat the group leading the parade: more cards always wins. With the same number of cards, a band beats a march. Otherwise the higher numbers win. If you beat it, you win those cards. Each one is worth 1 point.',
-    'To recruit, take the card from either end of the leading group, turn it over if you like, and slide it anywhere into your hand. The player who led gets a 📣 cheer, worth 1 point.',
+    'Every card has a number at each end. Only the number at the top counts. You can never rearrange the cards in your hand.',
+    'Before each round, look at your hand and decide once: keep it, or flip the whole hand upside down. Flipping reverses the order and shows the other number on every card.',
+    'On your turn do one of two things: lead or recruit.',
+    'Lead: play cards that sit next to each other in your hand. They must be all the same number (a band, like 7-7-7) or count up or down by one (a march, like 4-5-6 or 6-5-4). A single card counts too.',
+    'Your group must beat the group leading the parade: more cards always wins. With the same number of cards, a band beats a march. Otherwise the higher numbers win. You win the cards you beat: each one is worth 1 point.',
+    'Recruit: take one card from either end of the leading group, turn it upside down if you like, and slide it anywhere into your hand. The player who led that group gets a 📣 cheer, worth 1 point.',
     'Once per round you can use your 🎟️ ticket to recruit and then lead in the same turn.',
-    'The round ends when someone plays their last card, or when everyone else recruits in a row and play comes back to the leader.',
-    'Score: +1 for every card won and every cheer, −1 for every card left in your hand. The player who ended the round loses nothing for their hand. After the last round, the most points wins.',
+    'If a recruit takes the last card of the leading group, the next player can lead anything.',
+    'The round ends when someone plays their last card, or when everyone else recruits in a row and play comes back to the player who led.',
+    'Scoring: +1 for every card won and every cheer, −1 for every card left in your hand. The player who ended the round loses nothing for their hand. After the last round, most points wins.',
     'There is no timer. Press "Next round" on any phone to carry on.',
+  ],
+  changes: [
+    'Same rules as Scout with our own names: Show is "lead", Scout is "recruit", and the Scout & Show chip is the 🎟️ ticket.',
+    'For 3 to 5 players (no 2-player variant).',
   ],
 
   setup(names, opts = {}) {

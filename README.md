@@ -21,24 +21,24 @@ Every page has a language button (🌐 עברית / English). The choice is save
 
 ## Games
 
-| Game | Players | Type |
-| --- | --- | --- |
-| Crazy Eights | 2-7 | Traditional |
-| Rummy | 2-6 | Traditional |
-| Tide Pool | 2-4 | Original card game |
-| Lantern Keepers | 2-5 | Original cooperative card game |
-| Bluff Market | 3-6 | Original bluffing game |
-| Rivers | 2 | Original hex tile game |
-| Shifting Tower | 2 | Original four-in-a-row variant |
-| Moth & Flame | 2 | Original grid game |
-| The Killer | 4-16 | Social deduction with secret roles |
-| Blend In | 3-12 | Original secret-word imposter game |
-| Point Party | 3-16 | Original "who's most likely to" voting game |
-| Tall Tales | 3-12 | Original fake-answer trivia game |
-| Dumpling Dare | 3-8 | Original stack-and-bluff dare game |
-| Topsy Parade | 3-5 | Original fixed-hand card game with two-number cards |
+| Game | Players | Type | Inspired by |
+| --- | --- | --- | --- |
+| Crazy Eights | 2-7 | Traditional | — |
+| Rummy | 2-6 | Traditional | — |
+| Tide Pool | 2-4 | Original card game | — |
+| Lantern Keepers | 2-5 | Original cooperative card game | Hanabi |
+| Bluff Market | 3-6 | Original bluffing game | Sheriff of Nottingham |
+| Rivers | 2 | Original hex tile game | Tsuro |
+| Shifting Tower | 2 | Original four-in-a-row variant | Connect Four |
+| Moth & Flame | 2 | Original grid game | — |
+| The Killer | 4-16 | Social deduction with secret roles | Mafia |
+| Blend In | 3-12 | Original secret-word imposter game | The Chameleon |
+| Point Party | 3-16 | Original "who's most likely to" voting game | Most Likely To |
+| Tall Tales | 3-12 | Original fake-answer trivia game | Fibbage |
+| Dumpling Dare | 3-8 | Original stack-and-bluff dare game | Skull |
+| Topsy Parade | 3-5 | Original fixed-hand card game with two-number cards | Scout |
 
-Full rules are shown in the app (Rules button). Rule choices made for the originals:
+Full rules are shown in the app (Rules button): a one-line goal, numbered steps, how our version differs from the game it is inspired by (shown in small brackets next to the name), and a link to a YouTube how-to-play video for the original. These live in each game module as `original`, `video`, `goal`, `rules` and `changes`. Rule choices made for the originals:
 
 - **Tide Pool**: 40 cards (crab, octopus, fish, shrimp, 1-10). Draw 2 per turn. Sets are 2+ of a number or 3+ of one creature in a row (+3 bonus). Cards below the tide wash out at the end of your turn for -1 each. Tide rises by 1 each round; game ends after the tide-10 round.
 - **Lantern Keepers**: four colours 1-10 (three 1s, two each of 2-9, one 10 per colour), 8 sparks for hints, 3 gusts lose. Hints name a colour or a number. Deck empty gives everyone one last turn.

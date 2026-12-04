@@ -75,12 +75,12 @@ function render(s) {
   if (!view) {
     app.innerHTML = `${top}
       <div class="panel col center">
-        <h2>${game ? `${game.icon} ${U.esc(T(game.name))}` : T('Waiting for a game')}</h2>
+        <h2>${game ? `${game.icon} ${U.gameName(game)}` : T('Waiting for a game')}</h2>
         <p class="muted" style="margin:0">${T.n(room.players.length, '1 player in the room. Look at the big screen!', '{n} players in the room. Look at the big screen!')}</p>
         ${U.players({ names: room.players.map((p) => p.name) })}
       </div>
       ${captain ? `<div class="panel col" style="margin-top:12px"><h3>${T("👑 You're the captain")}</h3><p class="muted" style="margin:0">${T("Pick a game and start when everyone's in.")}</p>
-        <div class="game-grid" id="picker">${GAME_LIST.map((g) => `<div class="game-tile ${g.id === room.gameId ? 'selected' : ''}" data-id="${g.id}"><span class="ic" style="font-size:1.4rem">${g.icon}</span> <b>${U.esc(T(g.name))}</b><p>${U.range(g)}</p></div>`).join('')}</div>
+        <div class="game-grid" id="picker">${GAME_LIST.map((g) => `<div class="game-tile ${g.id === room.gameId ? 'selected' : ''}" data-id="${g.id}"><span class="ic" style="font-size:1.4rem">${g.icon}</span> <b>${U.gameName(g)}</b><p>${U.range(g)}</p></div>`).join('')}</div>
         ${game ? U.optionsHTML(game, room.options) : ''}
         ${game ? `<button id="startBtn">${T('Start {game}', { game: U.esc(T(game.name)) })}</button>` : ''}</div>` : ''}`;
     U.bindOptions(app, emit);

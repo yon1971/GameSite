@@ -7,12 +7,19 @@ module.exports = {
   min: 2,
   max: 7,
   blurb: 'Match the suit or rank. Eights are wild. First to empty their hand wins.',
+  classic: true,
+  video: 'https://www.youtube.com/watch?v=1c4YPQTS35I',
+  goal: 'Be the first to get rid of all your cards.',
   rules: [
-    'Each player gets 7 cards (5 cards with 5 or more players). One card starts the discard pile.',
-    'On your turn play one card that matches the top card by suit or by rank.',
-    'An 8 can always be played. When you play it, you choose the suit the next player must follow.',
-    'If you cannot or do not want to play, draw one card. You may play that card if it fits, otherwise pass.',
-    'If the deck runs out and nobody can play, the player with the lowest penalty total wins. The first player to get rid of all their cards wins. Everyone else scores penalty points for cards left: 8s are 50, face cards 10, aces 1, others face value.',
+    'Each player gets 7 cards (5 cards with 5 or more players). One card is turned up to start the discard pile.',
+    'On your turn, play one card that matches the top card of the discard pile by suit (♠ ♥ ♦ ♣) or by rank (the same number or picture).',
+    'Eights are wild: you can play an 8 on anything, and then choose the suit the next player must follow.',
+    'If you can\'t play (or don\'t want to), draw one card. If it fits you may play it; otherwise your turn passes.',
+    'The first player to empty their hand wins. Everyone else scores penalty points for cards left: 8s are 50, picture cards 10, aces 1, other cards their number.',
+    'If the deck runs out and nobody can play, the player with the lowest penalty total wins.',
+  ],
+  changes: [
+    'We play a single hand: the first player out wins. Many families play several hands and add up the penalty points.',
   ],
 
   setup(names) {

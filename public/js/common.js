@@ -118,8 +118,25 @@ const U = {
     document.body.appendChild(bg);
     return bg;
   },
+  // Game name with the game it is modelled on in small text, e.g. "Dumpling Dare (Skull)"
+  gameName(g) {
+    return `${U.esc(T(g.name))}${g.original ? ` <small class="orig">(<bdi>${U.esc(T(g.original))}</bdi>)</small>` : ''}`;
+  },
+  // Goal, numbered rules, differences from the original and a how-to video link
+  rulesHTML(g, heading = true) {
+    const orig = g.original ? `<bdi>${U.esc(T(g.original))}</bdi>` : '';
+    const goal = g.goal ? `<p class="goal"><b>${T('Goal:')}</b> ${U.esc(T(g.goal))}</p>` : '';
+    const steps = `${heading ? `<h3>${T('How to play')}</h3>` : ''}<ol>${g.rules.map((r) => `<li>${U.esc(T(r))}</li>`).join('')}</ol>`;
+    const diff = g.changes && g.changes.length
+      ? `<h3>${g.original ? T('How ours differs from {game}', { game: orig }) : T('How ours differs from the classic rules')}</h3><ul class="changes">${g.changes.map((r) => `<li>${U.esc(T(r))}</li>`).join('')}</ul>`
+      : '';
+    const video = g.video
+      ? `<p class="video"><a href="${U.esc(g.video)}" target="_blank" rel="noopener noreferrer">▶️ ${T('Watch how to play {game} on YouTube', { game: orig || `<bdi>${U.esc(T(g.name))}</bdi>` })}</a><br><span class="muted">${T('The video explains the original game. Our changes are listed above.')}</span></p>`
+      : '';
+    return `<div class="rules">${goal}${steps}${diff}${video}</div>`;
+  },
   rules(game) {
-    U.modal(`<h2>${game.icon} ${U.esc(T(game.name))}</h2><p class="muted">${U.range(game)}</p><ol>${game.rules.map((r) => `<li>${U.esc(T(r))}</li>`).join('')}</ol>`);
+    U.modal(`<h2>${game.icon} ${U.gameName(game)}</h2><p class="muted">${U.range(game)}</p>${U.rulesHTML(game)}`);
   },
 };
 window.U = U;

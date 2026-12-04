@@ -22,13 +22,20 @@ module.exports = {
   min: 2,
   max: 6,
   blurb: 'Draw, build sets and runs, and be first to empty your hand.',
+  classic: true,
+  video: 'https://www.youtube.com/watch?v=M_9aW1ZGgS4',
+  goal: 'Be the first to get rid of all your cards by laying them down in sets and runs.',
   rules: [
     'Deal: 10 cards each for 2 players, 7 each for 3-4 players, 6 each for 5-6 players.',
-    'On your turn: draw one card, either from the face-down stock or the top of the discard pile.',
-    'Then you may lay down melds: a set (3 or 4 cards of the same rank) or a run (3 or more cards in a row of the same suit). Aces are low (A-2-3 is a run, Q-K-A is not).',
-    'You may also add cards to any meld already on the table ("lay off").',
-    'End your turn by discarding one card. You cannot discard the card you just picked up from the discard pile.',
-    'The first player to empty their hand wins the round and scores the value of every card left in the other hands (face cards 10, aces 1, others face value).',
+    'Start your turn by drawing one card: either the top of the face-down stock or the top card of the discard pile.',
+    'Then you may lay down melds from your hand. A set is 3 or 4 cards of the same rank (like 7-7-7). A run is 3 or more cards in a row of the same suit (like 4♥ 5♥ 6♥). Aces are low: A-2-3 is a run, Q-K-A is not.',
+    'You may also add cards to any meld already on the table, yours or anyone else\'s ("laying off").',
+    'End your turn by discarding one card face up. You can\'t discard the card you just took from the discard pile.',
+    'If the stock runs out, the discard pile is shuffled to make a new stock.',
+    'The first player to empty their hand (by melding, laying off or discarding their last card) wins, and scores the value of every card left in the other hands: picture cards 10, aces 1, others their number.',
+  ],
+  changes: [
+    'We play a single hand. In classic Rummy you often play several hands up to a target score.',
   ],
 
   setup(names) {

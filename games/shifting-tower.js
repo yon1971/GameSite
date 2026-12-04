@@ -26,13 +26,19 @@ module.exports = {
   min: 2,
   max: 2,
   blurb: 'Four in a row, but after every move one column sinks a slot.',
+  original: 'Connect Four',
+  video: 'https://www.youtube.com/watch?v=utXzIFEVPjA',
+  goal: 'Be the first to line up four of your discs in a row.',
   rules: [
-    'Players take turns dropping a disc into one of 7 columns. Discs fall to the lowest free slot.',
-    'After every move, the column under the shifting arrow sinks: its bottom disc drops out of the tower and everything above slides down one slot.',
-    'The arrow then moves one column to the right (wrapping around), so you always know which column sinks next.',
-    'Make four in a row (across, up, or diagonal) to win. Your own move is checked first, so a move that makes four wins before the column sinks.',
-    'If the sink creates four in a row for one player only, that player wins. If it creates rows for both, the player who just moved wins.',
-    `After ${MAX_MOVES} moves with no winner the game is a draw.`,
+    'Two players take turns dropping one disc into any of the 7 columns. The disc falls to the lowest free slot.',
+    'The twist: after every move, the column under the ⬇️ arrow sinks. Its bottom disc drops out of the tower and everything above it slides down one slot.',
+    'Then the arrow moves one column to the right (after the last column it goes back to the first), so you always know which column sinks next.',
+    'Four in a row across, up or diagonally wins. Your own move is checked first: if it makes four, you win before the column sinks.',
+    'If the sinking makes four in a row for only one player, that player wins, even if it is your opponent! If it makes four for both players, the player who just moved wins.',
+    'If there is no winner after 80 moves, the game is a draw.',
+  ],
+  changes: [
+    'Connect Four has no sinking column: discs stay where they land. The board size is the same (7 columns, 6 rows).',
   ],
 
   setup(names) {
