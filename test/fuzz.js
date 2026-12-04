@@ -23,6 +23,12 @@ const gen = {
     { type: 'vote', option: v.options ? Math.floor(Math.random() * v.options.length) : 0 }, { type: 'next' }],
   'dumpling-dare': (v) => [...v.hand.map((d) => ({ type: 'place', discId: d.id })), { type: 'bid', n: 1 + Math.floor(Math.random() * Math.max(1, v.total)) },
     { type: 'pass' }, ...v.names.map((_, i) => ({ type: 'eat', target: i })), { type: 'next' }],
+  'topsy-parade': (v) => {
+    const h = v.hand, i = Math.floor(Math.random() * h.length), k = 1 + Math.floor(Math.random() * 3);
+    const at = Math.floor(Math.random() * (h.length + 1));
+    return [{ type: 'flip' }, { type: 'ready' }, { type: 'ready' }, { type: 'play', cardIds: h.slice(i, i + k).map((c) => c.id) }, { type: 'play', cardIds: h.slice(i, i + 1).map((c) => c.id) },
+      { type: 'recruit', end: pick(['first', 'last']), turn: Math.random() < 0.5, at }, { type: 'recruit', end: 'last', at, combo: true }, { type: 'undo' }, { type: 'next' }];
+  },
   'the-killer': (v, p) => { const t = v.names.map((_, i) => i).filter((i) => v.alive[i]); return [{ type: 'vote', target: pick(t) }, { type: 'kill', target: pick(t) }, { type: 'spy', target: pick(t) }]; },
 };
 
