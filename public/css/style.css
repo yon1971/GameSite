@@ -445,3 +445,34 @@ table td { padding: 8px 6px; border-top: 1px solid var(--line-soft); }
   .tp-table th, .tp-table td { padding: 5px 3px; }
   .tp-table .tp-hw { display: none; }
 }
+
+/* Cribbage: peg board, pegging pile, score breakdown */
+.game-tile[data-id="cribbage"] { --g: #c8955a; }
+.cb-board { display: flex; flex-direction: column; gap: 10px; }
+.cb-track { display: grid; grid-template-columns: minmax(130px, 250px) 1fr 3.2em; gap: 10px; align-items: center; padding: 6px 10px; border-radius: var(--radius-sm); background: linear-gradient(90deg, #6b4a2e, #5a3d25); border-inline-start: 5px solid var(--pc); }
+.cb-track.win { box-shadow: 0 0 0 3px var(--accent); }
+.cb-who { font-weight: 800; color: #fff3df; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-svg { width: 100%; height: auto; display: block; }
+.cb-hole { fill: #2b1b10; }
+.cb-finish { fill: #1c110a; stroke: #e8c48c; stroke-width: 1; }
+.cb-front { stroke: #fff; stroke-width: 1.2; }
+.cb-score { font-family: 'Fredoka', 'Varela Round', sans-serif; font-size: 1.6rem; color: #fff3df; text-align: center; }
+.cb-goal { text-align: end; font-size: .85em; }
+.cb-peg { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.cb-starter, .cb-count { text-align: center; }
+.cb-num { font-family: 'Fredoka', 'Varela Round', sans-serif; font-size: 3rem; line-height: 1; color: var(--accent); min-width: 2ch; }
+.cb-cards { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.cb-mini { display: inline-flex; gap: 3px; flex-wrap: wrap; justify-content: center; }
+.cb-plus { font-size: 2rem; color: var(--muted); }
+.cb-event { text-align: center; font-weight: 800; color: var(--accent); margin-top: 10px; animation: pop .4s var(--ease); }
+.cb-break { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.cb-break td { padding: 5px 8px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.cb-break td:nth-child(2) { text-align: center; }
+.cb-break .cb-pts { text-align: end; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.cb-break tfoot td { font-weight: 800; font-size: 1.1em; border-bottom: 0; }
+.cb-hand { justify-content: center; }
+@media (max-width: 600px) {
+  .cb-track { grid-template-columns: 1fr 2.4em; }
+  .cb-track .cb-svg { grid-column: 1 / -1; grid-row: 2; }
+  .cb-score { font-size: 1.2rem; }
+}

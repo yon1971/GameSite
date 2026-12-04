@@ -29,6 +29,8 @@ const gen = {
     return [{ type: 'flip' }, { type: 'ready' }, { type: 'ready' }, { type: 'play', cardIds: h.slice(i, i + k).map((c) => c.id) }, { type: 'play', cardIds: h.slice(i, i + 1).map((c) => c.id) },
       { type: 'recruit', end: pick(['first', 'last']), turn: Math.random() < 0.5, at }, { type: 'recruit', end: 'last', at, combo: true }, { type: 'undo' }, { type: 'next' }];
   },
+  cribbage: (v) => [{ type: 'discard', cardIds: v.hand.slice(0, v.need).map((c) => c.id) }, { type: 'discard', cardIds: sub(v.hand).map((c) => c.id) },
+    ...v.hand.map((c) => ({ type: 'play', cardId: c.id })), { type: 'next' }],
   'the-killer': (v, p) => { const t = v.names.map((_, i) => i).filter((i) => v.alive[i]); return [{ type: 'vote', target: pick(t) }, { type: 'kill', target: pick(t) }, { type: 'spy', target: pick(t) }]; },
 };
 
