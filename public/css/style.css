@@ -476,3 +476,18 @@ table td { padding: 8px 6px; border-top: 1px solid var(--line-soft); }
   .cb-track .cb-svg { grid-column: 1 / -1; grid-row: 2; }
   .cb-score { font-size: 1.2rem; }
 }
+
+/* ----- remote players: board on the phone, read-only watch screen ----- */
+.phone-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.phone-tabs button { width: 100%; }
+.tab-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); vertical-align: middle; animation: turnglow 2s ease-in-out infinite; }
+.your-turn { width: 100%; margin-bottom: 12px; }
+.phone-board { font-size: .9em; }
+.phone-board .banner { font-size: 1.25rem; padding: 10px 12px; }
+.phone-board > * { max-width: 100%; }
+.phone-board { overflow-x: auto; }
+.remote-note { font-size: .88em; margin: 10px 0 0; }
+.remote-note a { color: var(--accent); display: inline-block; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.watch-hint { font-size: .8em; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); line-height: 1.4; }
+.watch-hint b { color: var(--text); display: inline-block; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.watch-badge { display: inline-block; margin: 0 0 8px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); font-weight: 800; font-size: .9em; }

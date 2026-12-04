@@ -25,6 +25,7 @@
       <h2 data-t="📱 Join with your phone">📱 Join with your phone</h2>
       <input id="code" data-t-ph="Room code (e.g. KQZT)" dir="ltr" placeholder="Room code (e.g. KQZT)" maxlength="4" autocapitalize="characters" autocomplete="off" />
       <button type="submit" data-t="Join">Join</button>
+      <button type="button" class="ghost small" id="watchBtn" data-t="📺 Just watch the board">📺 Just watch the board</button>
     </form>
   </div>
   <div class="steps">
@@ -44,6 +45,10 @@
     e.preventDefault();
     const c = document.getElementById('code').value.trim().toUpperCase();
     if (c.length === 4) location.href = '/play.html?room=' + c; else U.toast(T('Enter the 4-letter code'));
+  });
+  document.getElementById('watchBtn').addEventListener('click', () => {
+    const c = document.getElementById('code').value.trim().toUpperCase();
+    if (c.length === 4) location.href = '/board.html?watch=' + c; else U.toast(T('Enter the 4-letter code'));
   });
   function renderGames() {
     document.getElementById('langCorner').innerHTML = U.langBtn('secondary small');

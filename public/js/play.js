@@ -10,6 +10,9 @@ const store = {
 const tokenKey = 'token:' + code;
 let joined = false;
 let last = null;
+// Players in another place can switch the phone between their hand and the shared board.
+let tab = 'hand';
+const watchLink = (c) => `${location.host}/w/${c}`;
 
 function emit(ev, data) {
   return new Promise((res) => socket.emit(ev, data, (r) => { if (r && !r.ok) U.err(r); res(r || {}); }));
@@ -78,6 +81,7 @@ function render(s) {
         <h2>${game ? `${game.icon} ${U.gameName(game)}` : T('Waiting for a game')}</h2>
         <p class="muted" style="margin:0">${T.n(room.players.length, '1 player in the room. Look at the big screen!', '{n} players in the room. Look at the big screen!')}</p>
         ${U.players({ names: room.players.map((p) => p.name) })}
+        <p class="muted remote-note">${T('Not near the big screen? Once the game starts, tap 📺 Board to see it here, or open {link} on a laptop.', { link: `<a href="/w/${U.esc(room.code)}" target="_blank" rel="noopener" dir="ltr">${U.esc(watchLink(room.code))}</a>` })}</p>
       </div>
       ${captain ? `<div class="panel col" style="margin-top:12px"><h3>${T("👑 You're the captain")}</h3><p class="muted" style="margin:0">${T("Pick a game and start when everyone's in.")}</p>
         <div class="game-grid" id="picker">${GAME_LIST.map((g) => `<div class="game-tile ${g.id === room.gameId ? 'selected' : ''}" data-id="${g.id}"><span class="ic" style="font-size:1.4rem">${g.icon}</span> <b>${U.gameName(g)}</b><p>${U.range(g)}</p></div>`).join('')}</div>
@@ -88,9 +92,19 @@ function render(s) {
     const sb = document.getElementById('startBtn');
     if (sb) sb.onclick = () => emit('room:start');
   } else {
-    app.innerHTML = `${top}<div id="gameRoot"></div>`;
+    const onBoard = tab === 'board' && s.board;
+    const tabs = s.board ? `<div class="phone-tabs" role="tablist"><button role="tab" aria-selected="${!onBoard}" class="${onBoard ? 'ghost' : ''} small" data-tab="hand">🃏 ${T('My hand')}${!onBoard ? '' : view.myTurn ? ' <span class="tab-dot"></span>' : ''}</button><button role="tab" aria-selected="${!!onBoard}" class="${onBoard ? '' : 'ghost'} small" data-tab="board">📺 ${T('Board')}</button></div>` : '';
+    app.innerHTML = `${top}${tabs}<div id="gameRoot"></div>`;
+    U.on(app, '[data-tab]', (b) => { tab = b.dataset.tab; render(last); window.scrollTo(0, 0); });
     const root = document.getElementById('gameRoot');
-    GameUI[room.gameId].player(root, view, { send, seat, names: view.names });
+    if (onBoard) {
+      root.innerHTML = `${view.myTurn ? `<button class="your-turn" id="toHand">${T("It's your turn! Back to your hand")}</button>` : ''}<div class="stage phone-board" id="phoneBoard"></div><div class="panel" style="margin-top:12px"><h3>${T('What happened')}</h3>${U.log(s.board)}</div><p class="muted center remote-note">${T('Want it bigger? Open {link} on a laptop or TV.', { link: `<a href="/w/${U.esc(room.code)}" target="_blank" rel="noopener" dir="ltr">${U.esc(watchLink(room.code))}</a>` })}</p>`;
+      GameUI[room.gameId].board(document.getElementById('phoneBoard'), s.board);
+      const th = document.getElementById('toHand');
+      if (th) th.onclick = () => { tab = 'hand'; render(last); window.scrollTo(0, 0); };
+    } else {
+      GameUI[room.gameId].player(root, view, { send, seat, names: view.names });
+    }
     if (view.over && captain) {
       const bar = document.createElement('div');
       bar.className = 'panel col';
