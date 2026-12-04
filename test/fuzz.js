@@ -21,6 +21,8 @@ const gen = {
   'point-party': (v) => [{ type: 'vote', target: Math.floor(Math.random() * v.names.length) }, { type: 'next' }],
   'tall-tales': (v, p) => [{ type: 'fake', text: pick(['emus', 'a big dog', 'Moon', '', 'x' + Math.floor(Math.random() * 9)]) },
     { type: 'vote', option: v.options ? Math.floor(Math.random() * v.options.length) : 0 }, { type: 'next' }],
+  'dumpling-dare': (v) => [...v.hand.map((d) => ({ type: 'place', discId: d.id })), { type: 'bid', n: 1 + Math.floor(Math.random() * Math.max(1, v.total)) },
+    { type: 'pass' }, ...v.names.map((_, i) => ({ type: 'eat', target: i })), { type: 'next' }],
   'the-killer': (v, p) => { const t = v.names.map((_, i) => i).filter((i) => v.alive[i]); return [{ type: 'vote', target: pick(t) }, { type: 'kill', target: pick(t) }, { type: 'spy', target: pick(t) }]; },
 };
 
